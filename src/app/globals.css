@@ -24,3 +24,14 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.loader {
+  --size1: 0px;
+  --size2: 0px;
+  --xleft: 50%;
+  --xright: 50%;
+  --ytop: -10%;
+  background: radial-gradient(var(--size1) circle at var(--xleft) var(--ytop), #00aa45 10%, transparent 23%),
+    radial-gradient(var(--size2) circle at var(--xright) var(--ytop), #00aa45 10%, transparent 23%),
+    transparent;
+}

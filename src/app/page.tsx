@@ -1,103 +1,81 @@
-import Image from "next/image";
+'use client';
+import React, { useEffect } from "react";
+import { useAnimate } from "motion/react";
 
-export default function Home() {
+
+const initialGlow = {
+  width: 0,
+  left: '50%',
+  top: '0%',
+  transform: "translateX(-50%)",
+};
+
+export default function Page() {
+  const [start, setStart] = React.useState(false);
+  const [scope, animate] = useAnimate();
+
+  const startAnimating = async () => {
+    animate(".loader", { '--size1': ['200px', '400px', '200px'] }, { duration: 1.5, repeat: 4, ease: 'circInOut' });
+    animate(".glow1", { width: [100, 200, 100] }, { duration: 1.5, repeat: 4, ease: 'circInOut' });
+    await animate(".glow2", { width: [100, 200, 100] }, { duration: 1.5, repeat: 4, ease: 'easeInOut' });
+    await animate(".loader", { '--size1': '200px', '--size2': '200px', }, { duration: 0.1, ease: 'easeIn' });
+    animate(".glow1", { left: '0%', x: '0%' }, { duration: 0.2, ease: 'easeInOut' });
+    animate(".glow2", { left: 'auto', right: '0%', x: '0%' }, { duration: 0.2, ease: 'easeInOut' });
+    await animate(".loader", { '--xleft': '0%', '--xright': '100%', }, { duration: 0.2, ease: 'easeInOut' });
+    animate(".glow1", { top: '50%' }, { duration: 0.2, ease: 'easeIn' });
+    animate(".glow2", { top: '50%' }, { duration: 0.2, ease: 'easeIn' });
+    await animate(".loader", { '--ytop': '100%', }, { duration: 0.2, ease: 'easeIn' });
+    animate(".glow1", { left: '50%', x: '-50%' }, { duration: 0.2, ease: 'easeIn' });
+    animate(".glow2", { left: '50%', right: 'auto', x: '-50%' }, { duration: 0.2, ease: 'easeIn' });
+    await animate(".loader", { '--xleft': '50%', '--xright': '50%', }, { duration: 0.2, ease: 'easeIn' });
+    animate(".glow1", { top: '0%', width: 0 }, { duration: 0.1, ease: 'easeIn' });
+    animate(".glow2", { top: '0%', width: 0 }, { duration: 0.1, ease: 'easeIn' });
+    animate(".loader", { '--size1': '0px', '--size2': '0px', '--ytop': '-10%' }, { duration: 0.1, ease: 'easeIn' });
+    await animate(".triangle", { scaleY: 1, top: '200%' }, { duration: 0.2, ease: 'easeIn' });
+    await animate(".triangle", { opacity: 0 }, { duration: 0.2, ease: 'easeIn' });
+    animate(".triangle", { scaleY: 0, top: 0 }, { duration: 0.1, ease: 'easeIn' });
+    setStart(false);
+  };
+
+  useEffect(() => {
+    if (!start) return;
+    startAnimating();
+  }, [start]);
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+    <main className="grid place-items-center h-full p-4">
+      <div ref={scope} className="relative bg-neutral-950 border border-neutral-800 rounded-2xl max-w-3xl h-40 w-full -mt-[10%] grid grid-rows-1 shadow-xs shadow-cyan-700/40">
+        <textarea
+          id="prompt"
+          name="prompt"
+          autoComplete="off"
+          placeholder="Ask me anything your mind can comprehend"
+          className="bg-transparent border-none outline-none text-neutral-400 placeholder:text-neutral-500 focus:ring-0 focus:border-none focus:outline-none resize-none p-4"
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        <button
+          onClick={() => setStart(true)}
+          className="justify-self-end shadow-[0px_1px_1px_rgb(255,255,255,0.5),inset_0px_0px_25px_rgb(61,209,255,0.1),0px_5px_10px_rgb(61,209,255,0.2)] px-5 py-2.5 bg-neutral-900 rounded-xl m-4 cursor-pointer hover:scale-105 transition-all duration-200 ease-in-out">
+          Generate
+        </button>
+        <div
+          className="loader absolute -z-[1] -inset-[2px] transition-all duration-200 ease-in-out rounded-2xl bg-no-repeat bg-size-[100%_100%]"
+        />
+        <div
+          style={initialGlow}
+          className="glow1 absolute h-1/2 -z-[1] shadow-[0px_-5px_30px_rgb(0,160,170,0.2),0px_0px_10px_rgb(0,161,170,0.1)] rounded-2xl"
+        />
+        <div
+          style={initialGlow}
+          className="glow2 absolute h-1/2 -z-[1] shadow-[0px_-5px_30px_rgb(0,160,170,0.2),0px_0px_10px_rgb(0,161,170,0.1)] rounded-2xl"
+        />
+        <div
+          style={{
+            backgroundImage: 'conic-gradient(from -68deg at 50% 100%, #00aa45 136deg, transparent 0turn)',
+            transform: 'scaleY(0)'
+          }}
+          className="triangle absolute inset-x-0 h-full  blur-3xl opacity-50 origin-top -z-[1]"
+        />
+      </div>
+    </main>
   );
 }
