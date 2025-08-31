@@ -23,6 +23,16 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  --s: 86px;
+  --c1: #0c0c0c;
+  --c2: var(--background);
+
+  --c: #0000 71%, var(--c1) 0 79%, #0000 0;
+  --_s: calc(var(--s)/2)/calc(2*var(--s)) calc(2*var(--s));
+  background:
+    linear-gradient(45deg, var(--c)) calc(var(--s)/-2) var(--_s),
+    linear-gradient(135deg, var(--c)) calc(var(--s)/2) var(--_s),
+    radial-gradient(var(--c1) 35%, var(--c2) 37%) 0 0/var(--s) var(--s);
 }
 
 .loader {
@@ -31,7 +41,7 @@ body {
   --xleft: 50%;
   --xright: 50%;
   --ytop: -10%;
-  background: radial-gradient(var(--size1) circle at var(--xleft) var(--ytop), #00aa45 10%, transparent 23%),
-    radial-gradient(var(--size2) circle at var(--xright) var(--ytop), #00aa45 10%, transparent 23%),
+  background: radial-gradient(var(--size1) circle at var(--xleft) var(--ytop), #007597 10%, transparent 23%),
+    radial-gradient(var(--size2) circle at var(--xright) var(--ytop), #007597 10%, transparent 23%),
     transparent;
 }

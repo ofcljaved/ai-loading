@@ -19,9 +19,9 @@ export default function Page() {
     animate(".glow1", { width: [100, 200, 100] }, { duration: 1.5, repeat: 4, ease: 'circInOut' });
     await animate(".glow2", { width: [100, 200, 100] }, { duration: 1.5, repeat: 4, ease: 'easeInOut' });
     await animate(".loader", { '--size1': '200px', '--size2': '200px', }, { duration: 0.1, ease: 'easeIn' });
-    animate(".glow1", { left: '0%', x: '0%' }, { duration: 0.2, ease: 'easeInOut' });
-    animate(".glow2", { left: 'auto', right: '0%', x: '0%' }, { duration: 0.2, ease: 'easeInOut' });
-    await animate(".loader", { '--xleft': '0%', '--xright': '100%', }, { duration: 0.2, ease: 'easeInOut' });
+    animate(".glow1", { left: '0%', x: '0%' }, { duration: 0.15, ease: 'easeInOut' });
+    animate(".glow2", { left: 'auto', right: '0%', x: '0%' }, { duration: 0.15, ease: 'easeInOut' });
+    await animate(".loader", { '--xleft': '0%', '--xright': '100%', }, { duration: 0.15, ease: 'easeInOut' });
     animate(".glow1", { top: '50%' }, { duration: 0.2, ease: 'easeIn' });
     animate(".glow2", { top: '50%' }, { duration: 0.2, ease: 'easeIn' });
     await animate(".loader", { '--ytop': '100%', }, { duration: 0.2, ease: 'easeIn' });
@@ -49,7 +49,7 @@ export default function Page() {
           id="prompt"
           name="prompt"
           autoComplete="off"
-          placeholder="Ask me anything your mind can comprehend"
+          placeholder="Ask me anything your mind can comprehend ..."
           className="bg-transparent border-none outline-none text-neutral-400 placeholder:text-neutral-500 focus:ring-0 focus:border-none focus:outline-none resize-none p-4"
         />
         <button
@@ -70,7 +70,7 @@ export default function Page() {
         />
         <div
           style={{
-            backgroundImage: 'conic-gradient(from -68deg at 50% 100%, #00aa45 136deg, transparent 0turn)',
+            backgroundImage: 'conic-gradient(from -68deg at 50% 100%, #007597 136deg, transparent 0turn)',
             transform: 'scaleY(0)'
           }}
           className="triangle absolute inset-x-0 h-full  blur-3xl opacity-50 origin-top -z-[1]"
